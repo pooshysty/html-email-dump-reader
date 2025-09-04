@@ -1,0 +1,66 @@
+<!-- Help content injected into overlay at #help .help-content -->
+<p class="title">This tool attempts to reconstruct conversation threads for HTML email dumps using available metadata. It is best-effort: inevitably, some continuous threads will be incorrectly split, some unrelated messages will be incorrectly merged.</p>
+
+<div class="pattern">
+  <div class="title">Subject filter</div>
+  <div class="desc">Match a substring in the subject (case-insensitive by default). Multiple <code>subject:</code> filters are OR’d together.</div>
+  <div class="example"><code>subject:"board meeting"</code></div>
+  <div class="example"><code>subject:invoice subject:receipt</code></div>
+  
+</div>
+
+<div class="pattern">
+  <div class="title">From / To filters</div>
+  <div class="desc">Match a substring in the sender or recipients. Use quotes for multi-word names.</div>
+  <div class="example"><code>from:"acme corp"</code></div>
+  <div class="example"><code>to:alex</code></div>
+</div>
+
+<div class="pattern">
+  <div class="title">Date filters</div>
+  <div class="desc">Restrict by date using ISO format. Combine with other filters (AND semantics).</div>
+  <div class="example"><code>after:2024-01-01 before:2025-01-01</code></div>
+</div>
+
+<div class="pattern">
+  <div class="title">Has attachment</div>
+  <div class="desc">Only return messages that include one or more attachments.</div>
+  <div class="example"><code>has:attachment</code></div>
+</div>
+
+<div class="pattern">
+  <div class="title">Attachment filename</div>
+  <div class="desc">Match a substring of any attachment’s filename (case-insensitive).</div>
+  <div class="example"><code>filename:pdf</code></div>
+  <div class="example"><code>filename:"q3 deck"</code></div>
+</div>
+
+<div class="pattern">
+  <div class="title">Free text</div>
+  <div class="desc">Matches message body (via ripgrep/grep) and headers. Combine with filters using AND.</div>
+  <div class="example"><code>contract status update</code></div>
+</div>
+
+<div class="pattern">
+  <div class="title">Quoted phrases</div>
+  <div class="desc">Use quotes to match multi-word phrases. If you provide two or more quoted phrases, all must match (AND). A single quoted phrase is used as the search string.</div>
+  <div class="example"><code>"i love you" "bob ross"</code></div>
+</div>
+
+<div class="pattern">
+  <div class="title">Case sensitivity</div>
+  <div class="desc">Toggle case sensitivity with the <code>Aa</code> button to the right of the search box.</div>
+  <div class="example"><code>Aa</code> toggled on</div>
+</div>
+
+<div class="pattern">
+  <div class="title">Putting it together</div>
+  <div class="desc">Filters AND with free‑text; repeated keys OR together.</div>
+  <div class="example"><code>subject:plan filename:"q3 deck" from:alex update</code></div>
+</div>
+
+<div class="pattern">
+  <div class="title">Search engine notes</div>
+  <div class="desc">The server prefers ripgrep (<code>rg</code>) for fast body search. If missing, it falls back to <code>grep</code>. Installing <code>rg</code> (e.g., via Homebrew on macOS) is recommended for speed.</div>
+</div>
+

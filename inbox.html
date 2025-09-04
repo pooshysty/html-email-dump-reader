@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mail</title>
+  <link rel="stylesheet" href="app/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Mail</h1>
+    <button class="btn" id="menuBtn" title="Switch account">Menu</button>
+    
+    <form id="searchForm" class="search" onsubmit="return false;">
+      <input id="query" type="text" placeholder="Search..." />
+      <button class="btn-sm toggle" id="caseSensitiveBtn" type="button" title="toggle case-sensitive search">Aa</button>
+      <button class="btn-sm" id="runSearch" type="submit">Search</button>
+      <button class="btn-sm" id="clearSearch" type="button">Clear</button>
+    </form>
+    <div class="spacer"></div>
+    <div class="small" id="where">No folder selected</div>
+  </header>
+  <div id="launch" class="overlay launch">
+    <button id="closeLaunch" class="icon-btn close" aria-label="Close menu" title="Close">&times;</button>
+    <h2>Select Dump</h2>
+    <div id="accountsList" class="account-grid"></div>
+    <div class="small subtle">Place your email dumps under <code>dumps/&lt;name&gt;</code>. Build index locally, then open.</div>
+  </div>
+  
+  <!-- Help overlay (content loaded from help.html) -->
+  <div id="help" class="overlay hidden">
+    <button id="closeHelp" class="icon-btn close" aria-label="Close help" title="Close">&times;</button>
+    <div id="helpContent" class="help-content" aria-live="polite"></div>
+  </div>
+
+  <div class="app">
+    <aside class="folders">
+      <div class="folder-actions">
+        <button class="btn" id="helpBtn" title="Help and search tips">Help</button>
+      </div>
+      <ul class="tree" id="tree"></ul>
+    </aside>
+    <aside class="list" id="listPane">
+      <div class="status hidden" id="status">
+        <div class="loading-text">Loading…</div>
+      </div>
+      <ul class="items" id="items"></ul>
+    </aside>
+    <main class="viewer">
+      <div class="status hidden" id="convStatus">
+        <div class="loading-text">Loading…</div>
+      </div>
+      <div class="meta" id="meta">
+        <div class="subject" id="metaSubject">Select a message</div>
+        <div class="row">
+          <div class="tag" id="metaFrom">From: —</div>
+          <div class="tag" id="metaTo">To: —</div>
+          <div class="tag" id="metaDate">Date: —</div>
+          <div class="tag" id="metaFolder">Folder: —</div>
+        </div>
+      </div>
+      <div class="controls hidden" id="controls">
+        <button class="btn" id="openBlob">Open original HTML</button>
+        <div class="right" id="metaSize"></div>
+      </div>
+      <div class="attachments" id="attachments"></div>
+      <div class="conversation" id="conversation"></div>
+      <div class="empty" id="empty">Select an account from the menu to begin.</div>
+      <iframe id="reader" class="hidden" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </main>
+  </div>
+
+  <script type="module" src="app/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.DS_Store
+/dumps/*
+!/dumps/.gitkeep
+/index/
+__pycache__/
+*.pyc
